@@ -11,37 +11,39 @@
       state ? id + '-option-' + (state?.id ?? state?.key) : undefined
     "
   >
-    <ng-container *ngFor="let item of options">
-      <!-- OPTION -->
-      <ng-container *ngIf="!isGroup(item)">
-        <ng-template
-          *ngTemplateOutlet="listItemTemplate; context: { $implicit: item }"
-        ></ng-template>
+    @if (expanded) {
+      <ng-container *ngFor="let item of options">
+        <!-- OPTION -->
+        <ng-container *ngIf="!isGroup(item)">
+          <ng-template
+            *ngTemplateOutlet="listItemTemplate; context: { $implicit: item }"
+          ></ng-template>
+        </ng-container>
+
+        <!-- OPTION GROUP -->
+        <li
+          class="gds-dropdown__options__label group"
+          [attr.data-thook]="thook + '-option-group'"
+          *ngIf="isGroup(item)"
+        >
+          <!-- group label template (default or custom) -->
+          <ng-template
+            *ngTemplateOutlet="listGroupTemplate; context: { $implicit: item }"
+          ></ng-template>
+
+          <ul [attr.aria-disabled]="item.disabled" class="gds-reset">
+            <ng-container *ngFor="let option of castGroup(item).options">
+              <ng-template
+                *ngTemplateOutlet="
+                  listItemTemplate;
+                  context: { $implicit: option }
+                "
+              ></ng-template>
+            </ng-container>
+          </ul>
+        </li>
       </ng-container>
-
-      <!-- OPTION GROUP -->
-      <li
-        class="gds-dropdown__options__label group"
-        [attr.data-thook]="thook + '-option-group'"
-        *ngIf="isGroup(item)"
-      >
-        <!-- group label template (default or custom) -->
-        <ng-template
-          *ngTemplateOutlet="listGroupTemplate; context: { $implicit: item }"
-        ></ng-template>
-
-        <ul [attr.aria-disabled]="item.disabled" class="gds-reset">
-          <ng-container *ngFor="let option of castGroup(item).options">
-            <ng-template
-              *ngTemplateOutlet="
-                listItemTemplate;
-                context: { $implicit: option }
-              "
-            ></ng-template>
-          </ng-container>
-        </ul>
-      </li>
-    </ng-container>
+    }
   </ul>
 
   <!-- TEMPLATE -->

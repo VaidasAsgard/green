@@ -181,7 +181,8 @@ export class NggvDropdownListComponent implements OnInit, OnChanges {
       if (this.dynamicPosition) {
         this.setDropdownPosition()
       }
-      this.refreshSelectedOption()
+      // Defer until @if (expanded) has rendered the option elements
+      setTimeout(() => this.refreshSelectedOption())
       this.subscribeToKeyUpEvents()
       this.subscribeToKeyDownEvents()
     } else {
